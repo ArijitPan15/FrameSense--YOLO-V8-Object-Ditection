@@ -1,0 +1,45 @@
+═══════════════════════════════════════════════════════════
+  FrameSense - Object Detection from Video
+  Quick Start Guide
+═══════════════════════════════════════════════════════════
+
+STEP 1: Install Dependencies
+─────────────────────────────
+Open terminal in FrameSense folder and run:
+
+  python -m venv venv
+  .\venv\Scripts\Activate.ps1    (PowerShell)
+  OR
+  venv\Scripts\activate.bat      (Command Prompt)
+
+  pip install -r requirements.txt
+
+
+STEP 2: Start Backend Server
+─────────────────────────────
+Open terminal #1 and run:
+
+  cd backend
+  python main.py
+
+Keep this terminal running!
+
+
+STEP 3: Start Frontend
+─────────────────────────────
+Open terminal #2 and run:
+
+  cd frontend
+  python -m http.server 3000
+
+
+STEP 4: Open Browser
+─────────────────────────────
+Go to: http://localhost:3000
+
+
+DONE! Upload a video and watch the magic happen! 🎥✨
+
+═══════════════════════════════════════════════════════════
+Need help? Check README.md for detailed documentation.
+═══════════════════════════════════════════════════════════

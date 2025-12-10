@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameSense AI | Cyber-Tech Analytics</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <div class="brand">
+                <h1>FrameSense <span style="font-weight:300; opacity:0.8; font-size:0.8em; margin-left:5px;">AI</span></h1>
+            </div>
+            <div class="subtitle">
+                System Status: <span style="color: #10b981; text-shadow: 0 0 10px rgba(16,185,129,0.4);">● Online</span>
+            </div>
+        </header>
+
+        <main>
+            
+            <div class="left-column">
+                
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+                        </svg>
+                    </div>
+                    <h3>Initialize Analysis</h3>
+                    <p>Drag & drop video file (MP4, AVI) or click to browse</p>
+                    
+                    <input type="file" id="videoInput" accept="video/mp4,video/avi,video/mov,video/x-matroska" hidden>
+                    <button class="btn btn-primary" id="browseBtn">
+                        Select Footage
+                    </button>
+                    <p class="file-info" style="margin-top:10px; font-size:0.8rem; opacity:0.6;">Supported formats: MP4, AVI, MOV, MKV</p>
+                </div>
+
+                <div id="selectedFile" class="hidden">
+                    <div class="selected-file">
+                        <div class="file-details">
+                            <svg class="file-icon" style="width:32px; color:var(--neon-blue)" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" />
+                            </svg>
+                            <div>
+                                <p class="file-name" id="fileName">video_sample.mp4</p>
+                                <p class="file-size" id="fileSize">14.5 MB</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-success" id="uploadBtn">Start Detection</button>
+                    </div>
+
+                    <div id="progressSection" class="progress-section hidden" style="margin-top:15px;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p class="progress-text" id="progressText" style="margin-top:8px; font-size:0.85rem; color:var(--neon-blue);">Processing video data...</p>
+                    </div>
+                </div>
+
+                <div id="resultSection" class="result-section hidden">
+                    <div class="video-container">
+                        <video id="resultVideo" controls></video>
+                    </div>
+                    
+                    <div class="action-buttons" style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+                        <button class="btn btn-primary" id="downloadBtn">Download Data</button>
+                        <button class="btn btn-secondary" id="resetBtn">Reset System</button>
+                    </div>
+                </div>
+
+                <div id="errorSection" class="hidden" style="margin-top:20px;">
+                    <div class="error-box" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.4); padding: 15px; border-radius: 12px; color: #fca5a5;">
+                        <h3 style="display:flex; align-items:center; gap:8px;">
+                            <svg style="width:20px;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+                            System Error
+                        </h3>
+                        <p id="errorMessage" style="margin:8px 0;">An unknown error occurred.</p>
+                        <button class="btn btn-secondary" id="retryBtn" style="font-size:0.8rem; padding:8px 16px;">Retry</button>
+                    </div>
+                </div>
+
+            </div> <div class="right-column">
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Total Frames</h3>
+                        <p id="totalFrames">0</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>FPS Rate</h3>
+                        <p id="fps">0</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Resolution</h3>
+                        <p id="resolution">--</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Detections</h3>
+                        <p id="detectionCount" style="color:var(--neon-orange);">0</p>
+                    </div>
+                </div>
+
+                <div class="detection-summary">
+                    <h3>
+                        Live Detection Feed 
+                        <span style="margin-left:auto; font-size:0.7em; color:var(--text-muted); font-weight:400;">LOGS</span>
+                    </h3>
+                    <div id="detectionList" class="detection-list">
+                        <div class="detection-item" style="opacity:0.5; text-align:center; padding:20px;">
+                            <p>Waiting for analysis...</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div> </main>
+
+        <footer>
+            <p class="footer-text">FrameSense AI Version 2.0</p>
+            <p class="footer-text">© 2025 FrameSense. Secure Connection.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
